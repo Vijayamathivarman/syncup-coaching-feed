@@ -1,0 +1,18 @@
+{
+  "name": "syncup-coaching-feed",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @syncup/api\" \"npm run dev -w @syncup/web\"",
+    "build": "npm run build -w @syncup/shared && npm run build -w @syncup/api && npm run build -w @syncup/web",
+    "dev:api": "npm run dev -w @syncup/api",
+    "dev:web": "npm run dev -w @syncup/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
